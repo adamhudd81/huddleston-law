@@ -4,19 +4,19 @@
 
 [[redirects]]
   from = "http://huddlestonlaw.net/*"
-  to = "https://huddlestonlaw.net/:splat"
+  to = "https://www.huddlestonlaw.net/:splat"
   status = 301
   force = true
 
 [[redirects]]
   from = "http://www.huddlestonlaw.net/*"
-  to = "https://huddlestonlaw.net/:splat"
+  to = "https://www.huddlestonlaw.net/:splat"
   status = 301
   force = true
 
 [[redirects]]
-  from = "https://www.huddlestonlaw.net/*"
-  to = "https://huddlestonlaw.net/:splat"
+  from = "https://huddlestonlaw.net/*"
+  to = "https://www.huddlestonlaw.net/:splat"
   status = 301
   force = true
 
