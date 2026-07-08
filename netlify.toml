@@ -20,6 +20,12 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "https://www.huddlestonlaw.net/*"
+  to = "https://www.huddlestonlaw.net/:splat"
+  status = 200
+  force = true
+
 [forms]
   [forms.notifications]
     [forms.notifications.email]
