@@ -753,7 +753,7 @@
               </div>
             </a>
 
-            <a href="mailto:adam@huddlestonlaw.net" class="flex items-center space-x-4 group">
+            <a href="mailto:adam@huddlestonlaw.net" class="flex items-center space-x-4 group" aria-label="Email Adam Huddleston at adam@huddlestonlaw.net">
               <div class="contact-info-icon">
                 <svg class="w-5 h-5" style="color:#d4a843;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
               </div>
@@ -791,30 +791,33 @@
           <h3 class="font-serif text-2xl font-bold mb-2" style="color:#1B4D2E;">Request a Free Consultation</h3>
           <p class="text-gray-400 text-sm mb-8">We respond within one business day. All communications are confidential.</p>
 
-          <form class="space-y-5" onsubmit="handleSubmit(event)">
+          <form data-contact-form="true" data-status-id="home-contact-status" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/" class="space-y-5">
+            <input type="hidden" name="form-name" value="contact">
+            <input type="hidden" name="bot-field" value="">
+            <div id="home-contact-status" class="hidden rounded-sm border px-4 py-3 text-sm" role="status" aria-live="polite"></div>
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <label class="form-label">First Name</label>
-                <input type="text" name="first_name" placeholder="John" class="form-input" required>
+                <label class="form-label">First Name *</label>
+                <input type="text" name="first_name" placeholder="John" class="form-input" required autocomplete="given-name">
               </div>
               <div>
-                <label class="form-label">Last Name</label>
-                <input type="text" name="last_name" placeholder="Doe" class="form-input" required>
+                <label class="form-label">Last Name *</label>
+                <input type="text" name="last_name" placeholder="Doe" class="form-input" required autocomplete="family-name">
               </div>
             </div>
 
             <div>
-              <label class="form-label">Phone Number</label>
-              <input type="tel" name="phone" placeholder="318-000-0000" class="form-input" required>
+              <label class="form-label">Phone Number *</label>
+              <input type="tel" name="phone" placeholder="318-000-0000" class="form-input" required autocomplete="tel">
             </div>
 
             <div>
-              <label class="form-label">Email Address</label>
-              <input type="email" name="email" placeholder="john@example.com" class="form-input">
+              <label class="form-label">Email Address *</label>
+              <input type="email" name="email" placeholder="john@example.com" class="form-input" required autocomplete="email">
             </div>
 
             <div>
-              <label class="form-label">Legal Matter</label>
+              <label class="form-label">Legal Matter *</label>
               <select name="matter" class="form-input" style="cursor:pointer;" required>
                 <option value="">Select a Practice Area</option>
                 <option>Criminal Defense</option>
@@ -919,6 +922,7 @@
   <!-- ═══════════════════════════════════════
        SCRIPTS
   ════════════════════════════════════════ -->
+  <script src="scripts/contact-form.js"></script>
   <script>
     // Mobile menu toggle
     function toggleMobileMenu() {
@@ -950,14 +954,6 @@
 
     document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-    // Form submission placeholder
-    function handleSubmit(e) {
-      e.preventDefault();
-      const btn = e.target.querySelector('button[type="submit"]');
-      btn.textContent = 'Message Sent — We\'ll Be in Touch Soon';
-      btn.style.background = '#1B4D2E';
-      btn.disabled = true;
-    }
   </script>
 
 </body>
