@@ -146,16 +146,20 @@
           <h2 class="font-serif text-3xl font-bold mb-2" style="color:#1B4D2E;">Request a Free Consultation</h2>
           <p class="text-gray-400 text-sm mb-8">We respond within one business day. All information is kept strictly confidential.</p>
 
-          <form id="contact-form" class="space-y-5" onsubmit="handleSubmit(event)">
+          <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html" class="space-y-5">
+            <input type="hidden" name="form-name" value="contact">
+            <p class="hidden">
+              <label>Don’t fill this out if you’re human <input name="bot-field"></label>
+            </p>
             <div class="grid sm:grid-cols-2 gap-5">
-              <div><label class="form-label">First Name *</label><input type="text" name="first_name" placeholder="John" class="form-input" required></div>
-              <div><label class="form-label">Last Name *</label><input type="text" name="last_name" placeholder="Doe" class="form-input" required></div>
+              <div><label class="form-label">First Name *</label><input type="text" name="first-name" placeholder="John" class="form-input" required></div>
+              <div><label class="form-label">Last Name *</label><input type="text" name="last-name" placeholder="Doe" class="form-input" required></div>
             </div>
             <div><label class="form-label">Phone Number *</label><input type="tel" name="phone" placeholder="318-000-0000" class="form-input" required></div>
             <div><label class="form-label">Email Address</label><input type="email" name="email" placeholder="john@example.com" class="form-input"></div>
             <div>
               <label class="form-label">Legal Matter *</label>
-              <select name="matter" class="form-input" style="cursor:pointer;color:#555;" required>
+              <select name="legal-matter" class="form-input" style="cursor:pointer;color:#555;" required>
                 <option value="">Select a Practice Area</option>
                 <option>Criminal Defense</option>
                 <option>Divorce</option>
@@ -169,12 +173,7 @@
             <div><label class="form-label">How Did You Hear About Us?</label><select name="source" class="form-input" style="cursor:pointer;color:#555;"><option value="">Select an option</option><option>Google Search</option><option>Facebook</option><option>Referred by a Friend or Family</option><option>Referred by Another Attorney</option><option>Other</option></select></div>
             <div><label class="form-label">Brief Description of Your Situation</label><textarea name="message" rows="5" placeholder="Briefly describe your legal matter. The more detail you provide, the better Adam and his team can prepare for your consultation..." class="form-input resize-none"></textarea></div>
 
-            <div id="form-success" class="hidden bg-green-50 border border-green-200 rounded-sm p-5 text-center">
-              <div class="text-green-700 font-semibold mb-1">Your message was sent successfully.</div>
-              <div class="text-green-600 text-sm">Adam or a member of his team will respond within one business day. If your matter is urgent, please call <a href="tel:+13187970910" class="font-bold underline">318-797-0910</a> directly.</div>
-            </div>
-
-            <button type="submit" id="submit-btn" class="btn-gold w-full text-center" style="width:100%;font-family:inherit;">Request Free Consultation</button>
+            <button type="submit" class="btn-gold w-full text-center" style="width:100%;font-family:inherit;">Request Free Consultation</button>
             <p class="text-xs text-gray-400 text-center leading-relaxed">Submitting this form does not create an attorney-client relationship. No confidential information should be shared until an attorney-client relationship has been established.</p>
           </form>
         </div>
@@ -216,17 +215,6 @@
 <script>
 function toggleMobileMenu(){const m=document.getElementById('mob-menu'),o=document.getElementById('ham-open'),c=document.getElementById('ham-close');const isOpen=m.classList.toggle('open');o.classList.toggle('hidden',isOpen);c.classList.toggle('hidden',!isOpen);}
 document.querySelectorAll('#mob-menu a').forEach(l=>l.addEventListener('click',()=>{document.getElementById('mob-menu').classList.remove('open');document.getElementById('ham-open').classList.remove('hidden');document.getElementById('ham-close').classList.add('hidden');}));
-function handleSubmit(e){
-  e.preventDefault();
-  const btn=document.getElementById('submit-btn');
-  const success=document.getElementById('form-success');
-  btn.textContent='Sending...';btn.disabled=true;
-  setTimeout(()=>{
-    e.target.querySelectorAll('input,select,textarea').forEach(f=>f.disabled=true);
-    success.classList.remove('hidden');
-    btn.style.display='none';
-  },800);
-}
 const obs=new IntersectionObserver(e=>e.forEach((en,i)=>{if(en.isIntersecting)setTimeout(()=>en.target.classList.add('visible'),i*80);}),{threshold:0.12});
 document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
 </script>
