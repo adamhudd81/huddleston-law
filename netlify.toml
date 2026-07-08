@@ -1,0 +1,8 @@
+[build]
+  publish = "."
+  command = "echo 'No build step required'"
+
+[forms]
+  [forms.notifications]
+    [forms.notifications.email]
+      to = "adam@huddlestonlaw.net"
