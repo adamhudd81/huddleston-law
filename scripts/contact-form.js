@@ -64,9 +64,9 @@
           if (response.ok) {
             form.reset();
             showStatus(form, 'Thank you. Adam Huddleston and his team will contact you soon.', false);
-            if (window.location.pathname !== '/contact.html') {
+            window.setTimeout(() => {
               window.location.href = '/thank-you.html';
-            }
+            }, 500);
             return;
           }
           throw new Error('Submission failed');
