@@ -72,7 +72,7 @@
           throw new Error('Submission failed');
         })
         .catch(() => {
-          showStatus(form, 'We could not send your request right now. Please email adam@huddlestonlaw.net directly or call 318-797-0910.', true);
+          showStatus(form, 'We could not send your request right now. Please email adam@huddlestonlaw.net directly or call 318 787 0910.', true);
         })
         .finally(() => {
           if (submitButton) {
