@@ -47,6 +47,7 @@
       }
 
       const submitButton = form.querySelector('button[type="submit"]');
+      const originalButtonText = submitButton ? submitButton.textContent : '';
       if (submitButton) {
         submitButton.disabled = true;
         submitButton.textContent = 'Submitting...';
@@ -54,8 +55,9 @@
 
       const formData = new FormData(form);
       const body = new URLSearchParams(formData).toString();
+      const submitPath = window.location.pathname || '/';
 
-      fetch('/', {
+      fetch(submitPath, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body
@@ -72,12 +74,23 @@
           throw new Error('Submission failed');
         })
         .catch(() => {
+          showStatus(form, 'Temporary network issue detected. Retrying with secure fallback...', true);
+
+          if (!form.dataset.nativeFallbackAttempted) {
+            form.dataset.nativeFallbackAttempted = '1';
+            window.setTimeout(() => {
+              // Bypass JS handlers and submit directly so Netlify still receives the form.
+              HTMLFormElement.prototype.submit.call(form);
+            }, 250);
+            return;
+          }
+
           showStatus(form, 'We could not send your request right now. Please email adam@huddlestonlaw.net directly or call 318 787 0910.', true);
         })
         .finally(() => {
           if (submitButton) {
             submitButton.disabled = false;
-            submitButton.textContent = 'Request Free Consultation';
+            submitButton.textContent = originalButtonText || 'Request Free Consultation';
           }
         });
     });
