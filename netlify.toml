@@ -5,4 +5,4 @@
 [forms]
   [forms.notifications]
     [forms.notifications.email]
-      to = "adam@huddlestonlaw.net"
+      to = "info@huddlestonlaw.net"

@@ -32,7 +32,7 @@ for file_path in files:
     if 'name="bot-field"' not in html:
         errors.append(f'{file_path.name}: hidden bot-field field is missing')
 
-    if 'mailto:adam@huddlestonlaw.net' not in html:
+    if 'mailto:info@huddlestonlaw.net' not in html:
         errors.append(f'{file_path.name}: email link is missing')
 
 if errors:
